@@ -12,8 +12,8 @@
       document.querySelector('meta[name="color-scheme"]').content = "light";
     }
   </script>
-  <title>Ahmad Fariz — AI/ML Research & Engineering</title>
-  <meta name="description" content="Ahmad Fariz — AI/ML Engineer and Applied AI Researcher (FTUI). Medical Computer Vision, AI for Drug Discovery, and Real-World Perception.">
+  <title>Ahmad Fariz — Applied AI Research &amp; Software Systems</title>
+  <meta name="description" content="Ahmad Fariz — Applied AI Researcher &amp; Software Systems Engineer (FTUI). Medical Computer Vision, On-Device Apple ML (CoreML/ARKit), AI for Drug Discovery, and Responsible AI Systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
       <div class="head-top">
         <div>
           <h1>Ahmad Fariz</h1>
-          <p class="affiliation">AI/ML Engineer &amp; Applied AI Researcher · B.Eng., Universitas Indonesia (FTUI)</p>
+          <p class="affiliation">Applied AI Researcher &amp; Software Systems Engineer · B.Eng., Universitas Indonesia (FTUI)</p>
         </div>
         <button type="button" id="theme-toggle" class="neu-switch" role="switch" aria-checked="false" aria-label="Switch between matte white and matte black theme">
           <span class="switch-track">
@@ -37,11 +37,11 @@
       </div>
 
       <p class="bio">
-        I build reproducible machine learning systems at the intersection of scientific modeling and applied computer vision—spanning molecular docking surrogates for drug discovery, clinical microscopy detection, and real-world transit perception.
+        I work at the intersection of applied machine learning research, on-device Apple software engineering, and production data systems—spanning clinical microscopy systems, molecular docking surrogates for drug discovery, CoreML/ARKit transit wayfinding, and review-gated AI developer tooling.
       </p>
 
       <p class="interests">
-        <strong>Research Interests:</strong> Medical Computer Vision, AI for Science (Cheminformatics &amp; Molecular Surrogates), Applied ML Systems.
+        <strong>Focus Areas:</strong> Medical Computer Vision, On-Device &amp; Responsible AI (CoreML / MCP), AI for Science (Cheminformatics &amp; Molecular Surrogates), Production Data &amp; ML Systems.
       </p>
 
       <nav class="link-row" aria-label="External profiles">
@@ -62,10 +62,10 @@
         <article class="entry">
           <div class="entry-year">2025–26</div>
           <div class="entry-body">
-            <h3>MARROWS: Medical AI Recognition &amp; Bone Marrow Detection System</h3>
-            <p class="entry-venue">Medical Computer Vision · End-to-End ML System</p>
+            <h3>MARROWS-AI: Automated Bone Marrow Cell Quantification System</h3>
+            <p class="entry-venue">Group Project · 1st Place Research Category, PIT IPD 2025 · Software &amp; ML Systems Engineer</p>
             <p class="entry-desc">
-              Designed a no-code YOLO detection and segmentation pipeline (<strong>YOLOv8 / YOLO26</strong>) for bone marrow microscopy, paired with a containerized <strong>FastAPI</strong> inference service and a <strong>SvelteKit</strong> clinical web interface supporting side-by-side comparison and JSON inspection.
+              Collaborating with medical clinicians and ML researchers to turn a 17-class bone marrow segmentation pipeline (<strong>YOLO11n-seg</strong>, evolved from YOLOv8) into a no-code clinical tool—featuring a containerized <strong>FastAPI</strong> inference service and a <strong>SvelteKit</strong> verification UI supporting side-by-side comparison and raw JSON confidence inspection.
             </p>
             <div class="link-row">
               <a href="https://github.com/ahmedamedfz/marrows-ai" target="_blank" rel="noopener noreferrer" class="pill-link">Code</a>
@@ -73,7 +73,7 @@
             </div>
             <details class="inline-notes">
               <summary>System notes</summary>
-              <p>Exposes <code>/predict/json</code>, <code>/predict/image</code>, and <code>/predict/both</code> via Dockerized FastAPI; includes reproducible Conda/pip training notebooks and scripts for medical practitioners.</p>
+              <p>Exposes <code>/predict/json</code>, <code>/predict/image</code>, and <code>/predict/both</code> via Dockerized FastAPI (46.8 ms inference); baseline 37.2% mAP@50 across 17 fine-grained hematological classes with ongoing clinical annotation curation.</p>
             </details>
           </div>
         </article>
@@ -98,10 +98,10 @@
         <article class="entry">
           <div class="entry-year">2023–26</div>
           <div class="entry-body">
-            <h3>MRT Jakarta Station Signage Object Detection &amp; AR Wayfinding</h3>
-            <p class="entry-venue">Applied Computer Vision · Public Dataset &amp; Detection Model</p>
+            <h3>“Find Your Exit”: MRT Jakarta On-Device AR Wayfinding &amp; Signage Detection</h3>
+            <p class="entry-venue">Group Project · Collaboration with PT MRT Jakarta · iOS Software Engineer</p>
             <p class="entry-desc">
-              Curated and annotated a custom dataset of <strong>236 raw images</strong> (<strong>708 augmented</strong> in v2; rebalanced 70/20/10 split in v3) across <strong>16 signage classes</strong> at MRT Jakarta Istora Mandiri Station to support transit wayfinding and AR navigation.
+              Built an offline iOS AR wayfinding app with <strong>Apple Create ML</strong> (<code>SignageMRTIstora.mlproj</code>), <strong>CoreML</strong> (<code>.mlmodel</code>), and <strong>ARKit / RealityKit</strong> to guide underground commuters to the right exit gate. Curated a 16-class station signage dataset (236 raw → 708 augmented in v2; rebalanced 70/20/10 split in v3) reaching <strong>95.16% mAP@50</strong> with YOLOv11n.
             </p>
             <div class="link-row">
               <a href="https://github.com/ahmedamedfz/NAVIGATION_AR_MRT" target="_blank" rel="noopener noreferrer" class="pill-link">Code</a>
@@ -119,13 +119,14 @@
         <article class="entry">
           <div class="entry-year">2026</div>
           <div class="entry-body">
-            <h3>IBM Bob Hackathon (2× Participant)</h3>
+            <h3>IBM Bob Hackathon (2× Participant) — Responsible AI Tooling</h3>
             <p class="entry-desc">
-              Built and shipped two rapid prototypes under 48-hour constraints: an automated data pipeline tool (<code>etl-code</code>) and a context-graph tooling extension (<code>context-graph-extension</code>).
+              Built and shipped two 48-hour VS Code extensions: <code>etl-code</code>, a React Flow visual ETL studio exposing a <strong>review-gated Human-in-the-Loop MCP server</strong> (Stdio &amp; HTTP/SSE) for PostgreSQL, and <code>context-graph-extension</code>, an interactive microservice API, database schema, and Git change-impact graph analyzer.
             </p>
             <div class="link-row">
               <a href="https://github.com/ahmedamedfz/etl-code" target="_blank" rel="noopener noreferrer" class="pill-link">etl-code</a>
               <a href="https://github.com/ahmedamedfz/context-graph-extension" target="_blank" rel="noopener noreferrer" class="pill-link">context-graph-extension</a>
+              <a href="https://github.com/ahmedamedfz/SwiftUIRenderViewToTextureRealityKit" target="_blank" rel="noopener noreferrer" class="pill-link">SwiftUI → RealityKit (5★)</a>
             </div>
           </div>
         </article>
@@ -174,7 +175,7 @@
 
     <footer class="site-foot">
       <span>© 2026 Ahmad Fariz</span>
-      <span>Open to AI/ML Engineer &amp; M.Sc. Research</span>
+      <span>Applied AI Research &amp; Software Systems · Indonesia</span>
     </footer>
   </main>
 
