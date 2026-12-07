@@ -12,182 +12,141 @@
       document.querySelector('meta[name="color-scheme"]').content = "light";
     }
   </script>
-  <title>Ahmad Fariz — AI/ML Portfolio</title>
-  <meta name="description" content="Ahmad Fariz — AI/ML Engineer & Applied AI Researcher. Medical Computer Vision, SARS-CoV-2 Drug Discovery, Real-World Object Detection, and IBM Bob Hackathon builds.">
+  <title>Ahmad Fariz — AI/ML Research & Engineering</title>
+  <meta name="description" content="Ahmad Fariz — AI/ML Engineer and Applied AI Researcher (FTUI). Medical Computer Vision, AI for Drug Discovery, and Real-World Perception.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="shell">
-    <!-- Open Canvas Header (No Box) -->
-    <header class="canvas-header">
-      <div class="header-row">
-        <div class="identity">
+  <main class="page">
+    <!-- Academic Header & Bio -->
+    <header class="site-head">
+      <div class="head-top">
+        <div>
           <h1>Ahmad Fariz</h1>
-          <p class="role">AI/ML Engineer &amp; Applied AI Researcher · B.Eng. Universitas Indonesia (FTUI)</p>
+          <p class="affiliation">AI/ML Engineer &amp; Applied AI Researcher · B.Eng., Universitas Indonesia (FTUI)</p>
         </div>
         <button type="button" id="theme-toggle" class="neu-switch" role="switch" aria-checked="false" aria-label="Switch between matte white and matte black theme">
           <span class="switch-track">
             <span class="switch-thumb"></span>
           </span>
-          <span class="switch-text">Mono</span>
+          <span>Mono</span>
         </button>
       </div>
 
-      <div class="header-sub">
-        <p class="bio">Building reproducible ML systems for medical imaging, drug discovery, and computer vision.</p>
-        <nav class="header-links" aria-label="Profiles">
-          <a href="https://github.com/ahmedamedfz/" target="_blank" rel="noopener noreferrer" class="neu-btn">GitHub</a>
-          <a href="https://huggingface.co/ahmadfariz11" target="_blank" rel="noopener noreferrer" class="neu-btn">Hugging Face</a>
-          <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">LinkedIn</a>
-        </nav>
-      </div>
+      <p class="bio">
+        I build reproducible machine learning systems at the intersection of scientific modeling and applied computer vision—spanning molecular docking surrogates for drug discovery, clinical microscopy detection, and real-world transit perception.
+      </p>
+
+      <p class="interests">
+        <strong>Research Interests:</strong> Medical Computer Vision, AI for Science (Cheminformatics &amp; Molecular Surrogates), Applied ML Systems.
+      </p>
+
+      <nav class="link-row" aria-label="External profiles">
+        <a href="https://github.com/ahmedamedfz/" target="_blank" rel="noopener noreferrer" class="pill-link">GitHub</a>
+        <a href="https://huggingface.co/ahmadfariz11" target="_blank" rel="noopener noreferrer" class="pill-link">Hugging Face</a>
+        <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="pill-link">LinkedIn</a>
+        <a href="mailto:ahmadfariz11@gmail.com" class="pill-link">Email</a>
+      </nav>
     </header>
 
-    <!-- Borderless Neumorphic Bento Grid (Projects & Hackathons Only) -->
-    <section class="bento" aria-label="Featured Projects and Hackathons">
-      <!-- Project 1: MARROWS -->
-      <article class="tile tile-wide">
-        <div class="tile-head">
-          <h2>MARROWS</h2>
-          <span class="mono-meta">Medical CV · 2025–26</span>
-        </div>
-        <p class="tile-desc">End-to-end bone marrow YOLO detection &amp; clinical web app.</p>
+    <!-- Selected Research & Systems -->
+    <section class="section" aria-labelledby="sec-research">
+      <h2 id="sec-research">Selected Research &amp; Systems</h2>
 
-        <div class="metric-strip well-row">
-          <div>
-            <span class="well-value">YOLO + Web</span>
-            <span class="well-label">FastAPI · SvelteKit · Docker</span>
+      <div class="entry-list">
+        <!-- Entry 1: MARROWS -->
+        <article class="entry">
+          <div class="entry-year">2025–26</div>
+          <div class="entry-body">
+            <h3>MARROWS: Medical AI Recognition &amp; Bone Marrow Detection System</h3>
+            <p class="entry-venue">Medical Computer Vision · End-to-End ML System</p>
+            <p class="entry-desc">
+              Designed a no-code YOLO detection and segmentation pipeline (<strong>YOLOv8 / YOLO26</strong>) for bone marrow microscopy, paired with a containerized <strong>FastAPI</strong> inference service and a <strong>SvelteKit</strong> clinical web interface supporting side-by-side comparison and JSON inspection.
+            </p>
+            <div class="link-row">
+              <a href="https://github.com/ahmedamedfz/marrows-ai" target="_blank" rel="noopener noreferrer" class="pill-link">Code</a>
+              <a href="https://huggingface.co/ahmadfariz11/marrows-yolo" target="_blank" rel="noopener noreferrer" class="pill-link">HF Model (best.pt)</a>
+            </div>
+            <details class="inline-notes">
+              <summary>System notes</summary>
+              <p>Exposes <code>/predict/json</code>, <code>/predict/image</code>, and <code>/predict/both</code> via Dockerized FastAPI; includes reproducible Conda/pip training notebooks and scripts for medical practitioners.</p>
+            </details>
           </div>
-          <span class="well-badge">Full-Stack</span>
-        </div>
+        </article>
 
-        <div class="tile-actions">
-          <a href="https://github.com/ahmedamedfz/marrows-ai" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">GitHub</a>
-          <a href="https://huggingface.co/ahmadfariz11/marrows-yolo" target="_blank" rel="noopener noreferrer" class="neu-btn">HF Model</a>
-        </div>
-
-        <details class="neu-expand">
-          <summary>Technical Specs</summary>
-          <dl class="spec-list">
-            <div><dt>Pipeline</dt><dd>YOLO26 segmentation / YOLOv8 detection notebooks &amp; scripts</dd></div>
-            <div><dt>Backend</dt><dd>Dockerized FastAPI (<code>/predict/json</code>, <code>/predict/image</code>, <code>/predict/both</code>)</dd></div>
-            <div><dt>Frontend</dt><dd>SvelteKit 2 + TypeScript side-by-side image &amp; JSON viewer</dd></div>
-          </dl>
-        </details>
-      </article>
-
-      <!-- Project 2: SARS-CoV-2 Thesis -->
-      <article class="tile tile-wide">
-        <div class="tile-head">
-          <h2>SARS-CoV-2 Drug Discovery</h2>
-          <span class="mono-meta">Thesis · FTUI 2023</span>
-        </div>
-        <p class="tile-desc">ML docking score surrogate across 32,813 bioflavonoids.</p>
-
-        <div class="metric-strip well-metrics">
-          <div>
-            <span class="well-value">91.2%</span>
-            <span class="well-label">Best R² Score</span>
+        <!-- Entry 2: Thesis -->
+        <article class="entry">
+          <div class="entry-year">2023</div>
+          <div class="entry-body">
+            <h3>Effect of Molecular Descriptors in Machine Learning on Prediction Accuracy of Docking Score in Bioflavonoid Compounds on SARS-CoV-2</h3>
+            <p class="entry-venue">Undergraduate Thesis, Universitas Indonesia (FTUI) · Advisor: Dr. Ir. Jaka Fajar Fatriansyah, M.Sc., IPM</p>
+            <p class="entry-desc">
+              Benchmarked binary-encoded <strong>SMILES</strong> against numerical <strong>AlvaDesc</strong> descriptors across KNN, ExtraTrees, Gradient Boosting, and ANN to predict AutoDock Vina binding affinity against SARS-CoV-2 Mpro (<code>7L14</code>) over <strong>32,813 flavonoid compounds</strong> (36h Vina baseline). Achieved <strong>91.2% R²</strong> and <strong>0.272 kcal/mol</strong> mean error on 97 external propolis compounds, identifying <strong>Unipolarity (UNIP)</strong> as a key feature correlating with in-vitro IC50 and Selectivity Index.
+            </p>
+            <div class="link-row">
+              <a href="https://github.com/ahmedamedfz/sars-cov2-flavonoid-docking-ml" target="_blank" rel="noopener noreferrer" class="pill-link">Thesis PDF &amp; Repo</a>
+              <a href="https://huggingface.co/ahmadfariz11/sars-cov2-flavonoid-docking-ml" target="_blank" rel="noopener noreferrer" class="pill-link">HF Model Card</a>
+            </div>
           </div>
-          <div>
-            <span class="well-value">0.272</span>
-            <span class="well-label">Avg Error (kcal/mol)</span>
+        </article>
+
+        <!-- Entry 3: MRT Jakarta -->
+        <article class="entry">
+          <div class="entry-year">2023–26</div>
+          <div class="entry-body">
+            <h3>MRT Jakarta Station Signage Object Detection &amp; AR Wayfinding</h3>
+            <p class="entry-venue">Applied Computer Vision · Public Dataset &amp; Detection Model</p>
+            <p class="entry-desc">
+              Curated and annotated a custom dataset of <strong>236 raw images</strong> (<strong>708 augmented</strong> in v2; rebalanced 70/20/10 split in v3) across <strong>16 signage classes</strong> at MRT Jakarta Istora Mandiri Station to support transit wayfinding and AR navigation.
+            </p>
+            <div class="link-row">
+              <a href="https://github.com/ahmedamedfz/NAVIGATION_AR_MRT" target="_blank" rel="noopener noreferrer" class="pill-link">Code</a>
+              <a href="https://universe.roboflow.com/ahmad-fariz-8ahgi/emartijewannabe" target="_blank" rel="noopener noreferrer" class="pill-link">Roboflow Universe</a>
+            </div>
           </div>
-        </div>
-
-        <div class="tile-actions">
-          <a href="https://github.com/ahmedamedfz/sars-cov2-flavonoid-docking-ml" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">GitHub &amp; PDF</a>
-          <a href="https://huggingface.co/ahmadfariz11/sars-cov2-flavonoid-docking-ml" target="_blank" rel="noopener noreferrer" class="neu-btn">HF Model Card</a>
-        </div>
-
-        <details class="neu-expand">
-          <summary>Research Specs</summary>
-          <dl class="spec-list">
-            <div><dt>Target &amp; Data</dt><dd>SARS-CoV-2 Mpro (<code>7L14</code>) · 32,813 Flavonoids + 97 Propolis validation</dd></div>
-            <div><dt>Models</dt><dd>KNN, ExtraTrees, Gradient Boosting, ANN (AlvaDesc vs. binary SMILES)</dd></div>
-            <div><dt>Finding</dt><dd>AlvaDesc outperformed SMILES; Unipolarity (UNIP) correlated with stronger affinity</dd></div>
-          </dl>
-        </details>
-      </article>
-
-      <!-- Project 3: MRT Jakarta -->
-      <article class="tile tile-half">
-        <div class="tile-head">
-          <h2>MRT Jakarta Signage</h2>
-          <span class="mono-meta">Applied CV · AR</span>
-        </div>
-        <p class="tile-desc">Station signage object detection &amp; AR navigation.</p>
-
-        <div class="metric-strip well-metrics">
-          <div>
-            <span class="well-value">708</span>
-            <span class="well-label">Augmented Images (v2)</span>
-          </div>
-          <div>
-            <span class="well-value">16 Classes</span>
-            <span class="well-label">Istora Mandiri Signage</span>
-          </div>
-        </div>
-
-        <div class="tile-actions">
-          <a href="https://github.com/ahmedamedfz/NAVIGATION_AR_MRT" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">GitHub</a>
-          <a href="https://universe.roboflow.com/ahmad-fariz-8ahgi/emartijewannabe" target="_blank" rel="noopener noreferrer" class="neu-btn">Roboflow Universe</a>
-        </div>
-
-        <details class="neu-expand">
-          <summary>Project Specs</summary>
-          <dl class="spec-list">
-            <div><dt>Repository</dt><dd><code>NAVIGATION_AR_MRT</code> — transit wayfinding &amp; signage perception</dd></div>
-            <div><dt>Dataset</dt><dd>236 raw annotated images (708 augmented in v2) across 16 MRT Istora Mandiri signage classes</dd></div>
-            <div><dt>Public Hub</dt><dd>Hosted publicly on Roboflow Universe (<code>ahmad-fariz-8ahgi/emartijewannabe</code>)</dd></div>
-          </dl>
-        </details>
-      </article>
-
-      <!-- Project 4: 2x IBM Bob Hackathon -->
-      <article class="tile tile-half">
-        <div class="tile-head">
-          <h2>2× IBM Bob Hackathon</h2>
-          <span class="mono-meta">Rapid AI Prototyping</span>
-        </div>
-        <p class="tile-desc">Two shipped hackathon prototypes built under 48h constraints.</p>
-
-        <div class="metric-strip well-metrics">
-          <div>
-            <span class="well-value">2 Builds</span>
-            <span class="well-label">ETL &amp; Context Graph</span>
-          </div>
-          <div>
-            <span class="well-value">48h</span>
-            <span class="well-label">Sprint Prototypes</span>
-          </div>
-        </div>
-
-        <div class="tile-actions">
-          <a href="https://github.com/ahmedamedfz/etl-code" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">etl-code</a>
-          <a href="https://github.com/ahmedamedfz/context-graph-extension" target="_blank" rel="noopener noreferrer" class="neu-btn">context-graph</a>
-        </div>
-
-        <details class="neu-expand">
-          <summary>Hackathon Builds</summary>
-          <dl class="spec-list">
-            <div><dt>etl-code</dt><dd>Rapid data engineering &amp; ETL workflow prototype built for IBM Bob Hackathon</dd></div>
-            <div><dt>context-graph-extension</dt><dd>Context graph browser/tooling extension built for IBM Bob Hackathon</dd></div>
-          </dl>
-        </details>
-      </article>
+        </article>
+      </div>
     </section>
 
-    <!-- Open Canvas Stack & Footer (No Box) -->
-    <section class="canvas-stack" aria-label="Core Stack">
-      <span class="stack-label">Stack</span>
-      <p class="stack-items">PyTorch · YOLOv8/26 · Scikit-Learn · FastAPI · Docker · SvelteKit · AlvaDesc · AutoDock Vina · Roboflow</p>
+    <!-- Hackathons & Rapid Prototyping -->
+    <section class="section" aria-labelledby="sec-hackathons">
+      <h2 id="sec-hackathons">Hackathons &amp; Engineering Sprints</h2>
+      <div class="entry-list">
+        <article class="entry">
+          <div class="entry-year">2026</div>
+          <div class="entry-body">
+            <h3>IBM Bob Hackathon (2× Participant)</h3>
+            <p class="entry-desc">
+              Built and shipped two rapid prototypes under 48-hour constraints: an automated data pipeline tool (<code>etl-code</code>) and a context-graph tooling extension (<code>context-graph-extension</code>).
+            </p>
+            <div class="link-row">
+              <a href="https://github.com/ahmedamedfz/etl-code" target="_blank" rel="noopener noreferrer" class="pill-link">etl-code</a>
+              <a href="https://github.com/ahmedamedfz/context-graph-extension" target="_blank" rel="noopener noreferrer" class="pill-link">context-graph-extension</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <footer class="foot">
+    <!-- Education -->
+    <section class="section" aria-labelledby="sec-edu">
+      <h2 id="sec-edu">Education</h2>
+      <div class="entry-list">
+        <article class="entry">
+          <div class="entry-year">2019–23</div>
+          <div class="entry-body">
+            <h3>Universitas Indonesia (FTUI)</h3>
+            <p class="entry-venue">B.Eng. in Metallurgical and Materials Engineering</p>
+            <p class="entry-desc">Focus on computational materials, molecular informatics, and machine learning surrogates for physical simulations.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-foot">
       <span>© 2026 Ahmad Fariz</span>
       <span>Open to AI/ML Engineer &amp; M.Sc. Research</span>
     </footer>
