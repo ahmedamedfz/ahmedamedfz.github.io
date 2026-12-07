@@ -1,0 +1,429 @@
+/* Monochrome Black & White Neumorphism — Tactile Bento Grid */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Pure neutral monochrome surfaces & dual shadows */
+  --bg: light-dark(#eaeaea, #181818);
+  --ink: light-dark(#141414, #f0f0f0);
+  --ink-muted: light-dark(#595959, #9a9a9a);
+  --ink-inv: light-dark(#f5f5f5, #141414);
+  --solid-bg: light-dark(#181818, #eaeaea);
+
+  --sh-dark: light-dark(#c7c7c7, #0b0b0b);
+  --sh-light: light-dark(#ffffff, #252525);
+  --hairline: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
+
+  --neu-out: 8px 8px 18px var(--sh-dark), -8px -8px 18px var(--sh-light);
+  --neu-out-sm: 4px 4px 10px var(--sh-dark), -4px -4px 10px var(--sh-light);
+  --neu-in: inset 4px 4px 9px var(--sh-dark), inset -4px -4px 9px var(--sh-light);
+  --neu-in-sm: inset 2px 2px 5px var(--sh-dark), inset -2px -2px 5px var(--sh-light);
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 22px;
+  --radius-sm: 13px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.shell {
+  width: min(100%, 1080px);
+}
+
+/* Bento Grid */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.tile {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--neu-out);
+  border: 1px solid var(--hairline);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.tile-identity {
+  grid-column: span 5;
+  grid-row: span 2;
+}
+
+.tile-marrows {
+  grid-column: span 7;
+}
+
+.tile-thesis {
+  grid-column: span 7;
+}
+
+.tile-mrt {
+  grid-column: span 4;
+}
+
+.tile-credentials {
+  grid-column: span 4;
+}
+
+.tile-stack {
+  grid-column: span 4;
+}
+
+/* Identity Tile */
+.identity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.monogram {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--neu-in);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.identity-body h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.role {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.bio {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.identity-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Tactile Hardware Switch */
+.neu-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.switch-track {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--neu-in-sm);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--solid-bg);
+  box-shadow: var(--neu-out-sm);
+  transition: transform 0.2s ease;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .switch-thumb {
+  transform: translateX(22px);
+}
+
+/* Tile Headers & Copy */
+.tile-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tile-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.tile-desc {
+  margin: -0.55rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Recessed Metric Readout Strips (flattened, no nested card boxes) */
+.neu-well {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.75rem 0;
+}
+
+.well-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.well-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.well-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.well-label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.1rem;
+}
+
+.well-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: var(--neu-out-sm);
+  color: var(--ink-muted);
+}
+
+/* Credentials & Stack */
+.cred-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cred-item {
+  padding: 0.6rem 0;
+  border-bottom: 0;
+}
+
+.cred-item .well-value {
+  font-size: 0.92rem;
+}
+
+.pill-tray {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pill-tray li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.4rem 0.72rem;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--neu-out-sm);
+  color: var(--ink-muted);
+}
+
+/* Tactile Buttons */
+.tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.52rem 0.95rem;
+  border-radius: 11px;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--neu-out-sm);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.neu-btn:hover {
+  box-shadow: var(--neu-in-sm);
+}
+
+.neu-btn:active {
+  transform: scale(0.98);
+}
+
+.neu-btn-solid {
+  background: var(--solid-bg);
+  color: var(--ink-inv);
+  box-shadow: var(--neu-out-sm);
+}
+
+.neu-btn-solid:hover {
+  opacity: 0.9;
+  box-shadow: var(--neu-out-sm);
+}
+
+/* Footer */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-inline: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+/* Inline Expand (<details>) — zero modals/popups */
+.neu-expand {
+  margin-top: 0.15rem;
+}
+
+.neu-expand summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+  padding: 0.25rem 0;
+}
+
+.neu-expand summary::-webkit-details-marker {
+  display: none;
+}
+
+.neu-expand summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: var(--neu-out-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.neu-expand[open] summary::before {
+  content: "−";
+  box-shadow: var(--neu-in-sm);
+}
+
+.spec-list {
+  margin: 0.65rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.spec-list dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.spec-list dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tile-identity,
+  .tile-marrows,
+  .tile-thesis,
+  .tile-mrt,
+  .tile-credentials,
+  .tile-stack {
+    grid-column: span 12;
+    grid-row: auto;
+  }
+}

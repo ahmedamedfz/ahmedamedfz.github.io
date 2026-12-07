@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light";
+    } catch (_) {
+      document.querySelector('meta[name="color-scheme"]').content = "light";
+    }
+  </script>
+  <title>Ahmad Fariz — AI/ML Portfolio</title>
+  <meta name="description" content="Ahmad Fariz — AI/ML Engineer & Applied AI Researcher. Medical Computer Vision, SARS-CoV-2 Drug Discovery, and Real-World Object Detection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="bento" aria-label="Portfolio overview">
+      <!-- Tile 1: Identity & Controls -->
+      <header class="tile tile-identity">
+        <div class="identity-top">
+          <div class="monogram" aria-hidden="true">AF</div>
+          <button type="button" id="theme-toggle" class="neu-switch" role="switch" aria-checked="false" aria-label="Switch between matte white and matte black theme">
+            <span class="switch-track">
+              <span class="switch-thumb"></span>
+            </span>
+            <span class="switch-text">Mono</span>
+          </button>
+        </div>
+
+        <div class="identity-body">
+          <h1>Ahmad Fariz</h1>
+          <p class="role">AI/ML Engineer &amp; Applied AI Researcher</p>
+          <p class="bio">Building reproducible ML systems for medical imaging, drug discovery, and computer vision.</p>
+        </div>
+
+        <div class="identity-links">
+          <a href="https://github.com/ahmedamedfz/" target="_blank" rel="noopener noreferrer" class="neu-btn">GitHub</a>
+          <a href="https://huggingface.co/ahmadfariz11" target="_blank" rel="noopener noreferrer" class="neu-btn">Hugging Face</a>
+          <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="neu-btn">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">Connect</a>
+        </div>
+      </header>
+
+      <!-- Tile 2: Project 1 — MARROWS -->
+      <article class="tile tile-marrows">
+        <div class="tile-head">
+          <h2>MARROWS</h2>
+          <span class="mono-meta">Medical CV · 2025–26</span>
+        </div>
+        <p class="tile-desc">End-to-end bone marrow YOLO detection &amp; clinical web app.</p>
+
+        <div class="neu-well well-row">
+          <div>
+            <span class="well-value">YOLO + Web</span>
+            <span class="well-label">FastAPI · SvelteKit · Docker</span>
+          </div>
+          <span class="well-badge">Full-Stack</span>
+        </div>
+
+        <div class="tile-actions">
+          <a href="https://github.com/ahmedamedfz/marrows-ai" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">GitHub</a>
+          <a href="https://huggingface.co/ahmadfariz11" target="_blank" rel="noopener noreferrer" class="neu-btn">HF Profile</a>
+        </div>
+
+        <details class="neu-expand">
+          <summary>Technical Specs</summary>
+          <dl class="spec-list">
+            <div><dt>Pipeline</dt><dd>YOLO26 segmentation / YOLOv8 detection notebooks &amp; scripts</dd></div>
+            <div><dt>Backend</dt><dd>Dockerized FastAPI (<code>/predict/json</code>, <code>/predict/image</code>, <code>/predict/both</code>)</dd></div>
+            <div><dt>Frontend</dt><dd>SvelteKit 2 + TypeScript side-by-side image &amp; JSON viewer</dd></div>
+          </dl>
+        </details>
+      </article>
+
+      <!-- Tile 3: Project 2 — SARS-CoV-2 Thesis -->
+      <article class="tile tile-thesis">
+        <div class="tile-head">
+          <h2>SARS-CoV-2 Drug Discovery</h2>
+          <span class="mono-meta">Thesis · FTUI 2023</span>
+        </div>
+        <p class="tile-desc">ML docking score surrogate across 32,813 bioflavonoids.</p>
+
+        <div class="neu-well well-metrics">
+          <div>
+            <span class="well-value">91.2%</span>
+            <span class="well-label">Best R² Score</span>
+          </div>
+          <div>
+            <span class="well-value">0.272</span>
+            <span class="well-label">Avg Error (kcal/mol)</span>
+          </div>
+        </div>
+
+        <div class="tile-actions">
+          <a href="https://github.com/ahmedamedfz/sars-cov2-flavonoid-docking-ml" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">GitHub &amp; PDF</a>
+          <a href="https://huggingface.co/ahmadfariz11" target="_blank" rel="noopener noreferrer" class="neu-btn">HF Space (Soon)</a>
+        </div>
+
+        <details class="neu-expand">
+          <summary>Research Specs</summary>
+          <dl class="spec-list">
+            <div><dt>Target &amp; Data</dt><dd>SARS-CoV-2 Mpro (<code>7L14</code>) · 32,813 Flavonoids + 97 Propolis validation</dd></div>
+            <div><dt>Models</dt><dd>KNN, ExtraTrees, Gradient Boosting, ANN (AlvaDesc vs. binary SMILES)</dd></div>
+            <div><dt>Finding</dt><dd>AlvaDesc outperformed SMILES; Unipolarity (UNIP) correlated with stronger affinity</dd></div>
+          </dl>
+        </details>
+      </article>
+
+      <!-- Tile 4: Project 3 — MRT Jakarta -->
+      <article class="tile tile-mrt">
+        <div class="tile-head">
+          <h2>MRT Jakarta Signage</h2>
+          <span class="mono-meta">Applied CV · AR</span>
+        </div>
+        <p class="tile-desc">Station signage object detection &amp; AR navigation.</p>
+
+        <div class="neu-well well-row">
+          <div>
+            <span class="well-value">Roboflow + AR</span>
+            <span class="well-label">Transit Signage Detection</span>
+          </div>
+        </div>
+
+        <div class="tile-actions">
+          <a href="https://github.com/ahmedamedfz/NAVIGATION_AR_MRT" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">GitHub</a>
+          <a href="https://universe.roboflow.com/" target="_blank" rel="noopener noreferrer" class="neu-btn">Roboflow</a>
+        </div>
+
+        <details class="neu-expand">
+          <summary>Project Specs</summary>
+          <dl class="spec-list">
+            <div><dt>Repository</dt><dd><code>NAVIGATION_AR_MRT</code> — transit wayfinding &amp; signage perception</dd></div>
+            <div><dt>Dataset</dt><dd>Custom-annotated MRT Jakarta station signage hosted on Roboflow</dd></div>
+            <div><dt>Next</dt><dd>Add public Roboflow Universe link &amp; mAP@50 benchmark</dd></div>
+          </dl>
+        </details>
+      </article>
+
+      <!-- Tile 5: Credentials & Hackathons -->
+      <section class="tile tile-credentials" aria-label="Background and Hackathons">
+        <div class="tile-head">
+          <h2>Track Record</h2>
+          <span class="mono-meta">UI · Builder</span>
+        </div>
+        <div class="cred-list">
+          <div class="neu-well cred-item">
+            <span class="well-value">B.Eng. FTUI</span>
+            <span class="well-label">Universitas Indonesia · Materials &amp; Computational ML</span>
+          </div>
+          <div class="neu-well cred-item">
+            <span class="well-value">2× IBM Bob Hackathon</span>
+            <span class="well-label">Participant · Rapid AI Prototyping under 48h constraints</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tile 6: Core Stack -->
+      <section class="tile tile-stack" aria-label="Technical Stack">
+        <div class="tile-head">
+          <h2>Stack</h2>
+          <span class="mono-meta">ML · Systems</span>
+        </div>
+        <ul class="pill-tray">
+          <li>PyTorch</li>
+          <li>YOLOv8 / 26</li>
+          <li>Scikit-Learn</li>
+          <li>FastAPI</li>
+          <li>Docker</li>
+          <li>SvelteKit</li>
+          <li>AlvaDesc</li>
+          <li>AutoDock Vina</li>
+          <li>Roboflow</li>
+        </ul>
+      </section>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 Ahmad Fariz</span>
+      <span>Open to AI/ML Engineer &amp; M.Sc. Research</span>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
