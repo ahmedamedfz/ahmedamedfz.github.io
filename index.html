@@ -13,7 +13,7 @@
     }
   </script>
   <title>Ahmad Fariz — AI/ML Portfolio</title>
-  <meta name="description" content="Ahmad Fariz — AI/ML Engineer & Applied AI Researcher. Medical Computer Vision, SARS-CoV-2 Drug Discovery, and Real-World Object Detection.">
+  <meta name="description" content="Ahmad Fariz — AI/ML Engineer & Applied AI Researcher. Medical Computer Vision, SARS-CoV-2 Drug Discovery, Real-World Object Detection, and IBM Bob Hackathon builds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,42 +21,42 @@
 </head>
 <body>
   <main class="shell">
-    <section class="bento" aria-label="Portfolio overview">
-      <!-- Tile 1: Identity & Controls -->
-      <header class="tile tile-identity">
-        <div class="identity-top">
-          <div class="monogram" aria-hidden="true">AF</div>
-          <button type="button" id="theme-toggle" class="neu-switch" role="switch" aria-checked="false" aria-label="Switch between matte white and matte black theme">
-            <span class="switch-track">
-              <span class="switch-thumb"></span>
-            </span>
-            <span class="switch-text">Mono</span>
-          </button>
-        </div>
-
-        <div class="identity-body">
+    <!-- Open Canvas Header (No Box) -->
+    <header class="canvas-header">
+      <div class="header-row">
+        <div class="identity">
           <h1>Ahmad Fariz</h1>
-          <p class="role">AI/ML Engineer &amp; Applied AI Researcher</p>
-          <p class="bio">Building reproducible ML systems for medical imaging, drug discovery, and computer vision.</p>
+          <p class="role">AI/ML Engineer &amp; Applied AI Researcher · B.Eng. Universitas Indonesia (FTUI)</p>
         </div>
+        <button type="button" id="theme-toggle" class="neu-switch" role="switch" aria-checked="false" aria-label="Switch between matte white and matte black theme">
+          <span class="switch-track">
+            <span class="switch-thumb"></span>
+          </span>
+          <span class="switch-text">Mono</span>
+        </button>
+      </div>
 
-        <div class="identity-links">
+      <div class="header-sub">
+        <p class="bio">Building reproducible ML systems for medical imaging, drug discovery, and computer vision.</p>
+        <nav class="header-links" aria-label="Profiles">
           <a href="https://github.com/ahmedamedfz/" target="_blank" rel="noopener noreferrer" class="neu-btn">GitHub</a>
           <a href="https://huggingface.co/ahmadfariz11" target="_blank" rel="noopener noreferrer" class="neu-btn">Hugging Face</a>
-          <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="neu-btn">LinkedIn</a>
-          <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">Connect</a>
-        </div>
-      </header>
+          <a href="https://www.linkedin.com/in/ahmad-fariz-113000128/" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
 
-      <!-- Tile 2: Project 1 — MARROWS -->
-      <article class="tile tile-marrows">
+    <!-- Borderless Neumorphic Bento Grid (Projects & Hackathons Only) -->
+    <section class="bento" aria-label="Featured Projects and Hackathons">
+      <!-- Project 1: MARROWS -->
+      <article class="tile tile-wide">
         <div class="tile-head">
           <h2>MARROWS</h2>
           <span class="mono-meta">Medical CV · 2025–26</span>
         </div>
         <p class="tile-desc">End-to-end bone marrow YOLO detection &amp; clinical web app.</p>
 
-        <div class="neu-well well-row">
+        <div class="metric-strip well-row">
           <div>
             <span class="well-value">YOLO + Web</span>
             <span class="well-label">FastAPI · SvelteKit · Docker</span>
@@ -79,15 +79,15 @@
         </details>
       </article>
 
-      <!-- Tile 3: Project 2 — SARS-CoV-2 Thesis -->
-      <article class="tile tile-thesis">
+      <!-- Project 2: SARS-CoV-2 Thesis -->
+      <article class="tile tile-wide">
         <div class="tile-head">
           <h2>SARS-CoV-2 Drug Discovery</h2>
           <span class="mono-meta">Thesis · FTUI 2023</span>
         </div>
         <p class="tile-desc">ML docking score surrogate across 32,813 bioflavonoids.</p>
 
-        <div class="neu-well well-metrics">
+        <div class="metric-strip well-metrics">
           <div>
             <span class="well-value">91.2%</span>
             <span class="well-label">Best R² Score</span>
@@ -113,15 +113,15 @@
         </details>
       </article>
 
-      <!-- Tile 4: Project 3 — MRT Jakarta -->
-      <article class="tile tile-mrt">
+      <!-- Project 3: MRT Jakarta -->
+      <article class="tile tile-half">
         <div class="tile-head">
           <h2>MRT Jakarta Signage</h2>
           <span class="mono-meta">Applied CV · AR</span>
         </div>
         <p class="tile-desc">Station signage object detection &amp; AR navigation.</p>
 
-        <div class="neu-well well-row">
+        <div class="metric-strip well-row">
           <div>
             <span class="well-value">Roboflow + AR</span>
             <span class="well-label">Transit Signage Detection</span>
@@ -143,42 +143,44 @@
         </details>
       </article>
 
-      <!-- Tile 5: Credentials & Hackathons -->
-      <section class="tile tile-credentials" aria-label="Background and Hackathons">
+      <!-- Project 4: 2x IBM Bob Hackathon -->
+      <article class="tile tile-half">
         <div class="tile-head">
-          <h2>Track Record</h2>
-          <span class="mono-meta">UI · Builder</span>
+          <h2>2× IBM Bob Hackathon</h2>
+          <span class="mono-meta">Rapid AI Prototyping</span>
         </div>
-        <div class="cred-list">
-          <div class="neu-well cred-item">
-            <span class="well-value">B.Eng. FTUI</span>
-            <span class="well-label">Universitas Indonesia · Materials &amp; Computational ML</span>
-          </div>
-          <div class="neu-well cred-item">
-            <span class="well-value">2× IBM Bob Hackathon</span>
-            <span class="well-label">Participant · Rapid AI Prototyping under 48h constraints</span>
-          </div>
-        </div>
-      </section>
+        <p class="tile-desc">Two shipped hackathon prototypes built under 48h constraints.</p>
 
-      <!-- Tile 6: Core Stack -->
-      <section class="tile tile-stack" aria-label="Technical Stack">
-        <div class="tile-head">
-          <h2>Stack</h2>
-          <span class="mono-meta">ML · Systems</span>
+        <div class="metric-strip well-metrics">
+          <div>
+            <span class="well-value">etl-code</span>
+            <span class="well-label">Automated ETL Pipeline</span>
+          </div>
+          <div>
+            <span class="well-value">context-graph</span>
+            <span class="well-label">Graph Extension</span>
+          </div>
         </div>
-        <ul class="pill-tray">
-          <li>PyTorch</li>
-          <li>YOLOv8 / 26</li>
-          <li>Scikit-Learn</li>
-          <li>FastAPI</li>
-          <li>Docker</li>
-          <li>SvelteKit</li>
-          <li>AlvaDesc</li>
-          <li>AutoDock Vina</li>
-          <li>Roboflow</li>
-        </ul>
-      </section>
+
+        <div class="tile-actions">
+          <a href="https://github.com/ahmedamedfz/etl-code" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-solid">etl-code</a>
+          <a href="https://github.com/ahmedamedfz/context-graph-extension" target="_blank" rel="noopener noreferrer" class="neu-btn">context-graph</a>
+        </div>
+
+        <details class="neu-expand">
+          <summary>Hackathon Builds</summary>
+          <dl class="spec-list">
+            <div><dt>etl-code</dt><dd>Rapid data engineering &amp; ETL workflow prototype built for IBM Bob Hackathon</dd></div>
+            <div><dt>context-graph-extension</dt><dd>Context graph browser/tooling extension built for IBM Bob Hackathon</dd></div>
+          </dl>
+        </details>
+      </article>
+    </section>
+
+    <!-- Open Canvas Stack & Footer (No Box) -->
+    <section class="canvas-stack" aria-label="Core Stack">
+      <span class="stack-label">Stack</span>
+      <p class="stack-items">PyTorch · YOLOv8/26 · Scikit-Learn · FastAPI · Docker · SvelteKit · AlvaDesc · AutoDock Vina · Roboflow</p>
     </section>
 
     <footer class="foot">
